@@ -361,6 +361,69 @@
   ul.plain li{ margin-bottom: 0.5rem; font-size: 0.95rem; color: var(--ink-soft); }
   ul.plain li b{ color: var(--ink); }
 
+  /* ---------- stat cards ---------- */
+  .stat-grid{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.1rem;
+    margin-bottom: 1.4rem;
+  }
+  .stat-card{
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    padding: 1.5rem 1.6rem 1.7rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+  .stat-card .stat-topic{
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .stat-card .stat-number{
+    font-family: var(--font-display);
+    font-size: clamp(2.6rem, 6vw, 3.8rem);
+    font-weight: 500;
+    line-height: 1;
+    color: var(--routine);
+  }
+  .stat-card .stat-label{
+    font-size: 0.95rem;
+    color: var(--ink-soft);
+    line-height: 1.45;
+  }
+  .stat-card hr.stat-divider{
+    border: none;
+    border-top: 1px solid var(--rule);
+    margin: 0.2rem 0;
+  }
+  .stat-card ul.stat-list{
+    margin: 0;
+    padding-left: 1.1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+  .stat-card ul.stat-list li{
+    font-size: 0.87rem;
+    color: var(--ink-soft);
+    line-height: 1.45;
+  }
+  .stat-card ul.stat-list li b{ color: var(--ink); }
+  .stat-card .stat-source{
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+    margin-top: auto;
+    padding-top: 0.4rem;
+    border-top: 1px dashed var(--rule);
+  }
+
   /* ---------- closing ---------- */
   .closing{
     padding-top: 3.4rem;
@@ -463,6 +526,61 @@
           <li class="q-label">¿Qué cambia si lo que construyeron para ustedes también lo puede usar su equipo?</li>
         </ul>
       </div>
+    </div>
+  </section>
+
+  <section id="stats">
+    <div class="section-head">
+      <span class="section-num">—</span>
+      <h2>Datos, no opinión</h2>
+    </div>
+    <p class="lede">Por qué la estructura importa. Tres áreas, números reales.</p>
+
+    <div class="stat-grid">
+
+      <!-- CARD 1: Desorganización y productividad -->
+      <div class="stat-card">
+        <span class="stat-topic">Desorganización → productividad</span>
+        <div class="stat-number">28 %</div>
+        <div class="stat-label">de la jornada laboral se pierde buscando información o gestionando correo sin estructura.</div>
+        <hr class="stat-divider">
+        <ul class="stat-list">
+          <li>Después de una interrupción, el cerebro tarda en promedio <b>23 min 15 seg</b> en recuperar el foco profundo.</li>
+          <li>El 68 % de los trabajadores no tiene suficiente tiempo de trabajo enfocado; solo el <b>35 %</b> de su jornada es trabajo real sin interrupciones.</li>
+          <li>Cambiar de herramienta en herramienta (Slack → Jira → mail → doc) cuesta <b>9,5 horas perdidas por semana</b>.</li>
+          <li>Las tareas sin un "contenedor" consumen RAM mental aunque no las estés haciendo — <b>Zeigarnik Effect</b>.</li>
+        </ul>
+        <div class="stat-source">McKinsey Global Institute (2012) · Gloria Mark, UC Irvine · Microsoft WorkLab (2022) · Qatalog + Cornell University (2021)</div>
+      </div>
+
+      <!-- CARD 2: Rutina laboral y foco -->
+      <div class="stat-card">
+        <span class="stat-topic">Rutina laboral → foco</span>
+        <div class="stat-number">40 %</div>
+        <div class="stat-label">de nuestras acciones diarias son hábitos, no decisiones activas — la corteza prefrontal no gasta energía en lo que ya está automatizado.</div>
+        <hr class="stat-divider">
+        <ul class="stat-list">
+          <li>Un ritual de inicio consistente es condición necesaria para entrar al <b>estado de flujo</b>; sin él el cerebro gasta energía decidiendo <em>cómo</em> arrancar.</li>
+          <li>Las micro-decisiones repetidas agotan la misma reserva cognitiva que usamos para trabajo real — <b>decision fatigue</b>. Estandarizar libera esa energía.</li>
+          <li>Instalar un hábito nuevo toma en promedio <b>66 días</b> (no 21). Pero una vez instalado, no requiere decisión activa.</li>
+        </ul>
+        <div class="stat-source">Duhigg, El poder del hábito · Csikszentmihalyi, Flow (1990) · Harvard Business Review (2014) · Phillippa Lally, UCL (2010)</div>
+      </div>
+
+      <!-- CARD 3: Oratoria en segundo idioma -->
+      <div class="stat-card">
+        <span class="stat-topic">Reuniones en otro idioma → oratoria</span>
+        <div class="stat-number">−30 %</div>
+        <div class="stat-label">de latencia en recuperación de palabras al pre-activar vocabulario técnico antes de hablar en un segundo idioma.</div>
+        <hr class="stat-divider">
+        <ul class="stat-list">
+          <li>La mejora en un segundo idioma no viene de escuchar o leer — viene del <b>output comprensible</b>: hablar y escribir en contexto real (<em>Output Hypothesis</em>).</li>
+          <li>Profesionales que preparan el contenido de la reunión antes de entrar muestran mejora medible en fluidez en <b>8–12 semanas</b> vs. inmersión sin estructura.</li>
+          <li>Preparar el vocabulario específico del tema con IA activa exactamente el mecanismo de <b>priming lingüístico</b> — la palabra aparece, no la buscás.</li>
+        </ul>
+        <div class="stat-source">Merrill Swain, Output Hypothesis · Stephen Krashen, SLA · British Council / EF EPI data · Journal of Psycholinguistic Research</div>
+      </div>
+
     </div>
   </section>
 

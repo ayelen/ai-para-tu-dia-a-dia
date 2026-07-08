@@ -1,0 +1,689 @@
+<title>La IA para tu día a día — Guía de charla</title>
+<style>
+  :root{
+    --bg: #F1F3EE;
+    --surface: #FBFBF8;
+    --surface-2: #EEF1EA;
+    --ink: #1C2420;
+    --ink-soft: #47524B;
+    --muted: #7B857E;
+    --rule: #D8DDD3;
+    --routine: #2F6F5E;
+    --routine-tint: #E4EFEA;
+    --skill: #A85E20;
+    --skill-tint: #F3E7D8;
+    --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  }
+
+  *{ box-sizing: border-box; }
+
+  html{ scroll-behavior: smooth; }
+
+  body{
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-body);
+    line-height: 1.6;
+    font-size: 17px;
+  }
+
+  .page{
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 clamp(1.25rem, 4vw, 2.5rem) 6rem;
+  }
+
+  /* ---------- top bar ---------- */
+  .topbar{
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    background: rgba(241,243,238,0.9);
+    backdrop-filter: saturate(140%) blur(6px);
+    border-bottom: 1px solid var(--rule);
+  }
+  .topbar-inner{
+    max-width: 1500px;
+    margin: 0 auto;
+    padding: 0.7rem clamp(1.25rem, 4vw, 2.5rem);
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .topbar-title{
+    font-family: var(--font-display);
+    font-size: 1.02rem;
+    letter-spacing: 0.01em;
+  }
+  .topbar-meta{
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ---------- cover ---------- */
+  .cover{
+    padding: clamp(3rem, 10vw, 5.5rem) 0 3rem;
+  }
+  .eyebrow{
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5em;
+    font-size: 0.74rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 1.4rem;
+  }
+  .eyebrow .dot{
+    width: 5px; height: 5px; border-radius: 50%;
+    background: var(--routine);
+    display: inline-block;
+  }
+  h1.title{
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(2.3rem, 6vw, 3.6rem);
+    line-height: 1.05;
+    margin: 0 0 0.9rem;
+  }
+  .subtitle{
+    font-size: 1.15rem;
+    color: var(--ink-soft);
+    max-width: 46ch;
+    margin: 0 0 2.2rem;
+  }
+  .cover-meta{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.8rem;
+    padding-top: 1.6rem;
+    border-top: 1px solid var(--rule);
+  }
+  .cover-meta div{ font-size: 0.85rem; }
+  .cover-meta .k{
+    display: block;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: 0.68rem;
+    color: var(--muted);
+    margin-bottom: 0.25rem;
+  }
+
+  /* ---------- section shell ---------- */
+  section{
+    padding: 3.4rem 0;
+    border-top: 1px solid var(--rule);
+    scroll-margin-top: 4rem;
+  }
+  .section-head{
+    display: flex;
+    align-items: baseline;
+    gap: 0.9rem;
+    margin-bottom: 1.4rem;
+    flex-wrap: wrap;
+  }
+  .section-num{
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .section-time{
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--muted);
+    margin-left: auto;
+    font-variant-numeric: tabular-nums;
+  }
+  h2{
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(1.5rem, 3.4vw, 1.95rem);
+    margin: 0;
+    text-wrap: balance;
+    flex-basis: 100%;
+  }
+  .section-head h2{ flex-basis: auto; order: -1; width: 100%; }
+  .lede{
+    color: var(--ink-soft);
+    max-width: 62ch;
+    margin: 0 0 1.6rem;
+  }
+
+  /* ---------- agenda ---------- */
+  .agenda{ list-style: none; margin: 0; padding: 0; }
+  .agenda li{
+    display: grid;
+    grid-template-columns: 5.2rem 1fr auto;
+    gap: 1rem;
+    align-items: baseline;
+    padding: 0.85rem 0;
+    border-top: 1px solid var(--rule);
+  }
+  .agenda li:first-child{ border-top: none; }
+  .agenda .t{
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .agenda .n{ font-size: 0.98rem; }
+  .agenda .d{
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--muted);
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  /* ---------- tags ---------- */
+  .tag{
+    display: inline-block;
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.28em 0.7em;
+    border-radius: 3px;
+    font-weight: 600;
+  }
+  .tag.routine{ background: var(--routine-tint); color: var(--routine); }
+  .tag.skill{ background: var(--skill-tint); color: var(--skill); }
+
+  /* ---------- cards ---------- */
+  .card{
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    padding: 1.5rem 1.6rem 1.7rem;
+    margin-bottom: 1.4rem;
+  }
+  .card-head{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 0.6rem;
+    flex-wrap: wrap;
+  }
+  .card h3{
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 1.28rem;
+    margin: 0;
+  }
+  .card .when{
+    font-size: 0.82rem;
+    color: var(--muted);
+    margin: 0 0 1.1rem;
+  }
+  .card .when b{ color: var(--ink-soft); font-weight: 600; }
+
+  .block{
+    background: var(--surface-2);
+    border: 1px solid var(--rule);
+    border-radius: 5px;
+    padding: 0.95rem 1.1rem 1.05rem;
+    margin: 0.9rem 0;
+    overflow-x: auto;
+  }
+  .block-label{
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.55rem;
+  }
+  .block pre{
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 0.83rem;
+    line-height: 1.55;
+    white-space: pre-wrap;
+    color: var(--ink);
+  }
+  .card .out{
+    font-size: 0.92rem;
+    color: var(--ink-soft);
+    margin: 0.9rem 0 0;
+  }
+  .card .out b{ color: var(--ink); }
+  .demo-tip{
+    margin: 0.9rem 0 0;
+    padding-top: 0.9rem;
+    border-top: 1px dashed var(--rule);
+    font-size: 0.86rem;
+    color: var(--ink-soft);
+  }
+  .demo-tip b{ color: var(--ink); }
+
+  /* ---------- proof block (live test) ---------- */
+  .proof{
+    background: var(--surface-2);
+    border: 1px solid var(--rule);
+    border-left: 3px solid var(--skill);
+    border-radius: 5px;
+    padding: 1rem 1.2rem 1.15rem;
+    margin-top: 1rem;
+  }
+  .proof-label{
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--skill);
+    margin-bottom: 0.6rem;
+    display: block;
+  }
+  .proof dt{
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 0.85rem;
+  }
+  .proof dt:first-of-type{ margin-top: 0; }
+  .proof dd{
+    margin: 0.3rem 0 0;
+    font-size: 0.88rem;
+    color: var(--ink-soft);
+  }
+  .proof code{
+    font-family: var(--font-mono);
+    font-size: 0.83em;
+    background: var(--surface);
+    padding: 0.1em 0.35em;
+    border-radius: 3px;
+  }
+
+  /* ---------- reframe / two-column concept ---------- */
+  .reframe{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.1rem;
+  }
+  @media (max-width: 620px){ .reframe{ grid-template-columns: 1fr; } }
+  .reframe .col{
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    padding: 1.3rem 1.4rem;
+  }
+  .reframe .col h4{
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    margin: 0.2rem 0 0.6rem;
+    font-weight: 500;
+  }
+  .reframe .col p{ margin: 0; font-size: 0.92rem; color: var(--ink-soft); }
+
+  /* ---------- framework ---------- */
+  .steps{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    align-items: center;
+    margin: 1.2rem 0 1.6rem;
+    font-family: var(--font-mono);
+    font-size: 0.86rem;
+  }
+  .steps .s{
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    padding: 0.45rem 0.8rem;
+  }
+  .steps .arrow{ color: var(--muted); }
+  .decision{
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    padding: 1.2rem 1.4rem;
+    margin-top: 1.2rem;
+  }
+  .decision p{ margin: 0.4rem 0; font-size: 0.92rem; }
+
+  ul.plain{ margin: 0; padding-left: 1.15rem; }
+  ul.plain li{ margin-bottom: 0.5rem; font-size: 0.95rem; color: var(--ink-soft); }
+  ul.plain li b{ color: var(--ink); }
+
+  /* ---------- closing ---------- */
+  .closing{
+    padding-top: 3.4rem;
+  }
+  .closing h2{ margin-bottom: 0.8rem; }
+  .closing p{ max-width: 58ch; color: var(--ink-soft); }
+  .footer-meta{
+    margin-top: 2.4rem;
+    padding-top: 1.4rem;
+    border-top: 1px solid var(--rule);
+    font-size: 0.76rem;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+
+  /* ---------- audience question ---------- */
+  .question{
+    display: flex;
+    gap: 0.8rem;
+    align-items: flex-start;
+    border: 1px dashed var(--routine);
+    border-radius: 5px;
+    padding: 0.85rem 1.05rem;
+    margin: 1.2rem 0 0;
+  }
+  .question .q-label{
+    font-family: var(--font-mono);
+    font-size: 0.64rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--routine);
+    padding-top: 0.2rem;
+  }
+  .question p{
+    margin: 0;
+    font-size: 0.94rem;
+    font-style: italic;
+    color: var(--ink-soft);
+  }
+
+  a{ color: inherit; }
+</style>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="topbar-title">La IA para tu día a día</div>
+  </div>
+</div>
+
+<div class="page">
+
+  <div class="cover">
+    <div class="eyebrow"><span class="dot"></span>Charla Colaborativa · Audiencia Activa</div>
+    <h1 class="title">AI para tu día a día</h1>
+    <p class="subtitle">Rutinas con horario fijo para organizar mi día. Skills que invoco cuando las necesito.</p>
+    <div class="cover-meta">
+      <div><span class="k">Presenta</span>Ayelen Sanchez</div>
+      <div><span class="k">Duración</span>Lo que de</div>
+      <div><span class="k">Formato</span>Charla + Alguna Demo en vivo + Micrófono abierto</div>
+    </div>
+  </div>
+
+  <section id="agenda">
+    <div class="section-head">
+      <span class="section-num">00</span>
+      <h2>Recorrido</h2>
+    </div>
+    <ol class="agenda">
+      <li><span class="t">0–10</span><span class="n">Apertura: Por qué estamos teniendo esta charla?</span><span class="d">10 min</span></li>
+      <li><span class="t">10–20</span><span class="n">Qué vinieron a enseñarme las rutinas?</span><span class="d">10 min</span></li>
+      <li><span class="t">20–30</span><span class="n">Algunos ejemplos de Rutinas que me sirven</span><span class="d">10 min · demo</span></li>
+      <li><span class="t">30–40</span><span class="n">Limitaciones claves de este concepto y cómo buscar alternativas.</span><span class="d">10 min</span></li>
+      <li><span class="t">40–65</span><span class="n">Trabajo técnico: Una skill a demanda</span><span class="d">25 min · demo</span></li>
+      <li><span class="t">65–75</span><span class="n">Importancia del Contexto (No sé si puedo explicar esto pero sé que me van a ayudar)</span><span class="d">10 min</span></li>
+      <li><span class="t">75–85</span><span class="n">Armá la tuya</span><span class="d">10 min</span></li>
+      <li><span class="t">85–90+</span><span class="n">Preguntas + cierre</span><span class="d">5–10 min</span></li>
+    </ol>
+  </section>
+
+  <section id="why">
+    <div class="section-head">
+      <span class="section-num">01 / 02</span>
+      <h2>¿Por qué rutinas y no prompts sueltos?</h2>
+    </div>
+    <p class="lede">Varias personas que están unos pasos más adelante en su camino podrán explicar con mejores palabras. Para mi, es simplemente no reinventar la rueda cada vez.</p>
+    <ul class="plain">
+      <li><b>Prompt suelto</b> → funciona una vez. <b>Rutina</b> → funciona siempre.</li>
+      <li>Menos carga mental: el "cómo lo pido" ya está resuelto</li>
+      <li>Consistencia: mismo formato, fácil de escanear</li>
+      <li>Onboarding rápido: Es compartible, un compañero la entiende en un minuto</li>
+    </ul>
+    <div class="question">
+      <div>
+        <ul style="margin:0 0 1rem; padding-left:1.1rem;">
+          <li class="q-label">¿Quién acá tiene guardado un prompt en algún lado?</li>
+          <li class="q-label">Piensen en la última vez que usaron IA para algo laboral: ¿Podrían repetirlo mañana exactamente igual, sin pensar?</li>
+          <li class="q-label">¿Qué cambia si lo que construyeron para ustedes también lo puede usar su equipo?</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="reframe">
+    <div class="section-head">
+      <span class="section-num">—</span>
+      <h2>Rutina vs. skill</h2>
+    </div>
+    <p class="lede">No todo lo repetible corre con horario. Algo corre por necesidad.</p>
+    <div class="reframe">
+      <div class="col">
+        <span class="tag routine">Rutina</span>
+        <h4>Corre con horario</h4>
+        <p>Lunes a la mañana. Después de una reunión. Mismo gatillo, mismo formato, siempre.</p>
+      </div>
+      <div class="col">
+        <span class="tag skill">Skill</span>
+        <h4>Corre por necesidad</h4>
+        <p>Un repo nuevo. Una pregunta puntual. Se invoca por nombre, no por calendario.</p>
+      </div>
+    </div>
+    <div class="question">
+      <div>
+        <ul style="margin:0 0 1rem; padding-left:1.1rem;">
+          <li class="q-label">Pensá en algo que hacés casi todas las semanas sin que nadie te lo pida: ¿a qué hora lo hacés, o lo hacés cuando "surge"?</li>
+          <li class="q-label">¿Hay algo que cada vez que te toca hacerlo tardás unos minutos en "acordarte cómo era"? Eso es un candidato.</li>
+          <li class="q-label">Con eso en mente: ¿eso que pensaron tiene un horario, o aparece por necesidad?</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="routine-1">
+    <div class="section-head">
+      <span class="section-num">03</span>
+      <span class="section-time">demo</span>
+      <h2>Rutinas personales</h2>
+    </div>
+    <p class="lede">Corren con horario fijo. No hay que decidir si usarlas, solo cuándo.</p>
+
+    <div class="card">
+      <div class="card-head">
+        <h3>Planning semanal</h3>
+        <span class="tag routine">Rutina</span>
+      </div>
+      <p class="when">Lunes a la mañana, antes de arrancar la semana.</p>
+      <div class="block">
+        <span class="block-label">Prompt</span>
+        <pre>Estas son mis tareas abiertas en Jira: [pegar lista o export]
+Esta semana tengo estas reuniones/bloqueos: [pegar calendario]
+Pendiente de la semana pasada: [notas]
+
+Ayudame a:
+1. Agrupar las tareas por proyecto/contexto
+2. Marcar qué es urgente vs importante vs puede esperar
+3. Proponer un plan día por día según mis bloqueos de calendario
+4. Marcar si algo parece bloqueado o necesito preguntarle a alguien
+   antes de avanzar</pre>
+      </div>
+      <p class="out"><b>Output:</b> plan día por día. Bloqueos marcados antes de que sean sorpresa.</p>
+      <p class="demo-tip"><b>Demo en vivo:</b> board real de esta semana.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h3>Notas de reunión → tareas</h3>
+        <span class="tag routine">Rutina/skill</span>
+      </div>
+      <p class="when">Apenas termina una reunión o un standup con varios updates.</p>
+      <div class="block">
+        <span class="block-label">Prompt</span>
+        <pre>Estas son mis notas crudas de la reunión de hoy: [pegar notas]
+
+Convertilas en:
+1. Resumen de 3-4 líneas de qué se decidió
+2. Lista de action items con responsable (si está claro) y fecha si la hay
+3. Preguntas abiertas sin resolver
+4. Lo que me toca a MÍ, aparte, como "MIS PENDIENTES"</pre>
+      </div>
+      <p class="out"><b>Output:</b> resumen + action items + "MIS PENDIENTES", listo para Slack o Jira.</p>
+      <p class="demo-tip"><b>Demo en vivo:</b> tipear notas reales y mostrar la conversión en el momento.</p>
+    </div>
+
+    <div class="question">
+      <span class="q-label">Para el grupo</span>
+      <p>Si tuvieran el mismo output estructurado cada vez que termina esa reunión, ¿qué podrían hacer con eso que hoy no hacen?
+</p>
+    </div>
+  </section>
+
+  <section id="limits">
+    <div class="section-head">
+      <span class="section-num">—</span>
+      <h2>Limitaciones claves de este concepto y cómo buscar alternativas</h2>
+    </div>
+    <p class="lede">Todo muy lindo con mis rutinas pero están viviendo en un espacio ultra cerrado como es Claude Desktop, entonces revisemos un poco los problemas que le encuentro:</p>
+
+    <div class="card">
+      <div class="card-head">
+        <h3>La lógica no es exportable</h3>
+      </div>
+      <p class="out">Si no tenés acceso a Claude o si mañana otro modelo se vuelve el doble de barato, rápido o inteligente para tu tarea específica, no podés mudar tu rutina. Tendrías que reconstruir toda la automatización, las instrucciones y las conexiones desde cero en la otra plataforma.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h3>$$$$$</h3>
+      </div>
+      <p class="out">Cada paso que da una rutina en Claude consume tokens de procesamiento. Al estar atada a su ecosistema, estás sujeta a sus límites de uso, caídas de servicio y cambios de precios sin alternativa de respaldo.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h3>Ejecución centralizada en Claude</h3>
+      </div>
+      <p class="out">Aunque Claude use MCP para conectarse a tus aplicaciones, el flujo depende de que inicies sesión en Claude.ai, su app de escritorio o Claude Code. La automatización no vive de forma independiente.</p>
+    </div>
+
+    <div class="decision">
+      <p><b>¿Cómo romper ese candado?</b> Alternativas agnósticas de modelo:</p>
+      <p><b>n8n / Make</b> — orquestadores de flujos visuales que conectan cualquier API y pueden llamar a OpenAI, Claude o Gemini indistintamente. La lógica vive en el flujo, no en el proveedor. (Andá a chequearlo, esto no lo escribí yo pero me pareció importante para investigar mañana)</p>
+      <p>Contame qué usás! Entiendo que AnythingLLM tiene jobs pero no encontré connectors sino algunos pocos skills.</p>
+      <p>Algo parecido con OpenCode</p>
+
+    </div>
+
+    <div class="question">
+      <span class="q-label">Para el grupo</span>
+      <p>Si tuvieran el mismo output estructurado cada vez que termina esa reunión, ¿qué podrían hacer con eso que hoy no hacen?</p>
+    </div>
+  </section>
+
+  <section id="routine-2">
+    <div class="section-head">
+      <span class="section-num">04</span>
+      <span class="section-time">demo</span>
+      <h2>Trabajo técnico: una skill a demanda</h2>
+    </div>
+    <p class="lede">Se invoca cuando aparece la necesidad. No tiene horario.</p>
+
+    <div class="card">
+      <div class="card-head">
+        <h3>explore-repo</h3>
+        <span class="tag skill">Skill</span>
+      </div>
+      <p class="when">Se invoca al aterrizar en código desconocido. No corre con horario.</p>
+      <p class="out">Solo lectura. No toca ni un archivo. Siempre responde lo mismo:</p>
+      <div class="block">
+        <span class="block-label">Siempre responde</span>
+        <pre>1. Punto de entrada — ¿dónde arranca el flujo?
+2. Archivos clave, en orden — la cadena real, no una
+   suposición por nombre de carpeta
+3. Supuestos y trampas — qué sorprendería a alguien
+   que recién llega
+4. Dónde tocar — si se mencionó un cambio puntual</pre>
+      </div>
+
+      <div class="proof">
+        <span class="proof-label">Prueba en vivo</span>
+        <dt>Pregunta</dt>
+        <dd>"¿Cómo funciona el Google Classroom Addon en este repo?"</dd>
+        <dt>Punto de entrada</dt>
+        <dd><code>embed/google-classroom-addon/auth/index.page.tsx</code> — la página de auth del iframe, elegida por sobre la carpeta <code>google-classroom-addon</code> en la raíz (que resultó ser caché de build vieja, no código fuente).</dd>
+        <dt>Trampa detectada</dt>
+        <dd>El endpoint de creación de assignments no está en este repo — vive en un microservicio externo. Confirmado grepeando cada archivo de rutas, no asumido.</dd>
+        <dt>Trampa detectada</dt>
+        <dd>Safari rompe la cookie de auth cross-origin sin llamar antes a <code>requestStorageAccess()</code> — algo que solo aparece testeando fuera de Chrome.</dd>
+      </div>
+
+      <p class="demo-tip"><b>Demo en vivo:</b> <code>/explore-repo</code></p>
+    </div>
+  </section>
+
+  <section id="memory">
+    <div class="section-head">
+      <span class="section-num">05</span>
+      <h2>El contexto necesita viajar con vos</h2>
+    </div>
+    <p class="lede">El contexto viaja entre sesiones. No hay que re-explicar todo cada vez. Sin esto, cada rutina empieza desde cero y el ahorro es parcial.</p>
+    <ul class="plain">
+      <li>Entre sesiones, no solo dentro de una conversación</li>
+      <li>Qué vale la pena recordar — proyectos activos, correcciones ya dadas, dónde vive cada cosa</li>
+      <li>Una rutina que reaprende todo cada vez no ahorra nada</li>
+    </ul>
+  </section>
+
+  <section id="framework">
+    <div class="section-head">
+      <span class="section-num">06</span>
+      <h2>Armá la tuya</h2>
+    </div>
+    <p class="lede">Un loop simple. Y una pregunta antes de cerrarla.</p>
+    <div class="steps">
+      <span class="s">Objetivo</span><span class="arrow">→</span>
+      <span class="s">Input</span><span class="arrow">→</span>
+      <span class="s">Prompt / flujo</span><span class="arrow">→</span>
+      <span class="s">Output esperado</span><span class="arrow">→</span>
+      <span class="s">Iterar</span>
+    </div>
+    <div class="decision">
+      <p><b>Antes de cerrarla:</b> ¿esto aparece con horario o por necesidad?</p>
+      <p><span class="tag routine" style="margin-right:0.5em;">Rutina</span> — guardala donde la vayas a reusar, corré con ese horario.</p>
+      <p><span class="tag skill" style="margin-right:0.5em;">Skill</span> — empaquetala para invocarla por nombre, no atada al calendario.</p>
+      <p>Empezá chico. Iterá con casos reales. Versioná tus prompts como código.</p>
+    </div>
+    <div class="question">
+      <span class="q-label">Para el grupo</span>
+      <p>> *¿Alguien tiene algo en mente que no sabe si es rutina o skill?*</p>
+    </div>
+  </section>
+
+  <section class="closing" id="closing">
+    <div class="section-head">
+      <span class="section-num">07</span>
+      <h2>Decir - Preguntar - Escuchar</h2>
+    </div>
+    <p>Espero que hayamos llegado acá sin tantas preguntas pero con muchas interacciones antes. Si no es así, te regalo la última vuelta a la calesita para que digas lo que quieras.</p>
+    <div class="footer-meta">
+      <span>La IA para tu día a día</span>
+      <span>Ayelen Sanchez</span>
+    </div>
+  </section>
+
+</div>
